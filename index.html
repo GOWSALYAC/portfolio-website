@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gowsalya C | MERN Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --surface: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #7c6dfa;
+    --accent2: #4ecdc4;
+    --text: #f0eff8;
+    --muted: #8b8a9e;
+    --tag-bg: rgba(124,109,250,0.12);
+    --tag-color: #a99cfc;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--text); letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 5rem;
+    position: relative;
+  }
+  .hero-label {
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 1rem; font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent2); }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 .highlight {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+  }
+  .hero-bio {
+    font-size: 1rem; color: var(--muted); max-width: 520px;
+    margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0.7rem 1.5rem;
+    background: var(--accent);
+    color: #fff; text-decoration: none;
+    border-radius: 6px; font-size: 0.9rem; font-weight: 500;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0.7rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text); text-decoration: none;
+    border-radius: 6px; font-size: 0.9rem; font-weight: 500;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; color: var(--text); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* SKILLS */
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: 0.75rem;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--accent2);
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::before { content: ''; display: block; width: 20px; height: 1px; background: var(--accent2); }
+  .section-heading {
+    font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700; letter-spacing: -1px; margin-bottom: 2.5rem;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-category {
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem; font-weight: 600;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--tag-bg); color: var(--tag-color);
+    padding: 3px 10px; border-radius: 20px; font-size: 0.78rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; gap: 1.25rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .project-card:hover { border-color: rgba(124,109,250,0.4); transform: translateX(4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; gap: 1rem; }
+  .project-name { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; }
+  .project-badge {
+    font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase;
+    background: rgba(78,205,196,0.1); color: var(--accent2);
+    padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+  }
+  .project-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.7; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
+  .project-links { display: flex; gap: 1rem; }
+  .project-link {
+    font-size: 0.82rem; color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 5px;
+    transition: color 0.2s;
+  }
+  .project-link:hover { color: var(--accent2); }
+  .project-link svg { width: 13px; height: 13px; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  .about-text p { color: var(--muted); line-height: 1.85; margin-bottom: 1rem; }
+  .edu-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.5rem;
+  }
+  .edu-degree { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .edu-school { color: var(--accent2); font-size: 0.88rem; margin-bottom: 0.25rem; }
+  .edu-meta { color: var(--muted); font-size: 0.82rem; }
+  .cgpa-badge {
+    display: inline-block; margin-top: 0.75rem;
+    background: rgba(124,109,250,0.12); color: var(--tag-color);
+    padding: 4px 12px; border-radius: 20px; font-size: 0.82rem;
+  }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .contact-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem;
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--text);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--tag-bg); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+  .contact-val { font-size: 0.88rem; color: var(--text); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">GC<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-label">Available for opportunities</div>
+  <h1>Gowsalya C<br><span class="highlight">MERN Stack</span><br>Developer</h1>
+  <p class="hero-bio">Building scalable, user-friendly full-stack web applications with MongoDB, Express.js, React.js & Node.js. Passionate about clean code and seamless user experiences.</p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">View Projects ↓</a>
+    <a href="https://www.linkedin.com/in/gowsalya-c-77a934251/" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    <a href="https://github.com/GOWSALYAC" target="_blank" class="btn-outline">GitHub ↗</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div>
+      <div class="stat-num">8.0</div>
+      <div class="stat-label">CGPA</div>
+    </div>
+    <div>
+      <div class="stat-num">2025</div>
+      <div class="stat-label">Graduate</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-title">What I work with</div>
+  <h2 class="section-heading">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-category">Frontend</div>
+      <div class="skill-tags">
+        <span class="tag">React.js</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Bootstrap</span>
+        <span class="tag">React Hooks</span>
+        <span class="tag">React Router</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Backend</div>
+      <div class="skill-tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">REST API</span>
+        <span class="tag">JWT Auth</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Database</div>
+      <div class="skill-tags">
+        <span class="tag">MongoDB</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Tools</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Postman</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">NPM</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Language</div>
+      <div class="skill-tags">
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Deployment</div>
+      <div class="skill-tags">
+        <span class="tag">Vercel</span>
+        <span class="tag">Render</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-title">What I've built</div>
+  <h2 class="section-heading">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">E-Commerce Store</div>
+        <span class="project-badge">Full Stack</span>
+      </div>
+      <p class="project-desc">Full-stack e-commerce app with user authentication, product listing, search & category filters, cart management, order placement, and an admin dashboard to manage products and order status.</p>
+      <div class="project-stack">
+        <span class="tag">MongoDB</span><span class="tag">Express.js</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">JWT</span>
+      </div>
+      <div class="project-links">
+        <a href="https://ecommerce-psi-beryl.vercel.app" target="_blank" class="project-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Live Demo
+        </a>
+        <a href="https://github.com/GOWSALYAC/ecommerce" target="_blank" class="project-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">Job Application Tracker</div>
+        <span class="project-badge">Full Stack</span>
+      </div>
+      <p class="project-desc">MERN stack app to manage job search pipeline with secure JWT login, CRUD operations, priority levels, applied & interview date tracking. Deployed on Vercel & Render.</p>
+      <div class="project-stack">
+        <span class="tag">MongoDB</span><span class="tag">Express.js</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">JWT</span>
+      </div>
+      <div class="project-links">
+        <a href="https://job-tracker-xgtr.vercel.app" target="_blank" class="project-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Live Demo
+        </a>
+        <a href="https://github.com/GOWSALYAC/job-tracker" target="_blank" class="project-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">Student Expense Tracker</div>
+        <span class="project-badge">React</span>
+      </div>
+      <p class="project-desc">Responsive React app helping students track daily expenses with monthly & category-wise summaries, REST API integration, and full CRUD for transactions.</p>
+      <div class="project-stack">
+        <span class="tag">React.js</span><span class="tag">React Hooks</span><span class="tag">REST API</span>
+      </div>
+      <div class="project-links">
+        <a href="https://student-expense-tracker-rho.vercel.app/student/" target="_blank" class="project-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Live Demo
+        </a>
+        <a href="https://github.com/GOWSALYAC/student-expense-tracker.git" target="_blank" class="project-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">Quiz App</div>
+        <span class="project-badge">React</span>
+      </div>
+      <p class="project-desc">Interactive quiz app with dynamic question loading, score tracking, timer functionality, result summary, and reusable components — fully responsive across devices.</p>
+      <div class="project-stack">
+        <span class="tag">React.js</span><span class="tag">React Hooks</span><span class="tag">Responsive UI</span>
+      </div>
+      <div class="project-links">
+        <a href="https://quiz-m5wuvoe86-gowsalyacs-projects.vercel.app/" target="_blank" class="project-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Live Demo
+        </a>
+        <a href="https://github.com/GOWSALYAC/quiz-app.git/" target="_blank" class="project-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-title">Who I am</div>
+  <h2 class="section-heading">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a MERN Stack Developer fresh out of K. Ramakrishnan College of Technology, Trichy, with a hands-on portfolio of real-world applications.</p>
+      <p>I enjoy building things from the ground up — from designing REST APIs to crafting responsive UIs. I care about writing clean, maintainable code and delivering experiences users love.</p>
+      <p>Currently looking for my first full-time role where I can contribute, grow, and keep building cool things.</p>
+    </div>
+    <div>
+      <div class="edu-card">
+        <div class="edu-degree">B.E – Electronics & Communication</div>
+        <div class="edu-school">K.Ramakrishnan College of Technology, Trichy</div>
+        <div class="edu-meta">Oct 2021 – May 2025</div>
+        <div class="cgpa-badge">CGPA: 8.00 / 10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-title">Get in touch</div>
+  <h2 class="section-heading">Contact</h2>
+  <div class="contact-grid">
+    <a href="mailto:gowsalyag514@gmail.com" class="contact-item">
+      <div class="contact-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c6dfa" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">gowsalyag514@gmail.com</div>
+      </div>
+    </a>
+    <a href="tel:+919629487377" class="contact-item">
+      <div class="contact-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c6dfa" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 1.17 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-val">+91 96294 87377</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/gowsalya-c-77a934251/" target="_blank" class="contact-item">
+      <div class="contact-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c6dfa" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-val">gowsalya-c</div>
+      </div>
+    </a>
+    <a href="https://github.com/GOWSALYAC" target="_blank" class="contact-item">
+      <div class="contact-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c6dfa" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-val">GOWSALYAC</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built with ❤️ — Gowsalya C © 2025</p>
+</footer>
+
+</body>
+</html>
